@@ -75,3 +75,14 @@ services:
     </div>
 </body>
 </html>
+
+</> YAML
+services:
+  website:
+    build: .
+    image: personal-profile:latest
+    container_name: profile-website
+    ports:
+      - "80:80"
+    restart: unless-stopped
+
