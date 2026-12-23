@@ -1,0 +1,65 @@
+Docker File :
+FROM nginx:alpine
+
+LABEL description="GUVI Docker Task 3 Custom Nginx Image"
+
+COPY index.html /usr/share/nginx/html/index.html
+
+EXPOSE 80
+
+Docker_Compose.yml file:
+services:
+  nginx:
+    build: .
+    image: custom-nginx:latest
+    container_name: custom-nginx-task3
+    ports:
+      - "8082:80"
+    volumes:
+      - /var/opt/nginx:/usr/share/nginx/html:ro
+    restart: unless-stopped
+
+
+Index HTML file:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Docker Task 3</title>
+    <style>
+        body {
+            background-color: #e8f4fc;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 60px;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 650px;
+            margin: auto;
+            box-shadow: 0 4px 15px #cccccc;
+        }
+        h1 {
+            color: #0077b6;
+        }
+        p {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Custom Nginx</h1>
+        <h2>GUVI DevOps - Docker Task 3</h2>
+        <p>Name: Usha Maddila</p>
+        <p>Cloud Platform: AWS EC2</p>
+        <p>Web Server: Nginx</p>
+        <p>Deployment: Docker Compose</p>
+        <p>Bind Mount: /var/opt/nginx</p>
+        <p>Image Registry: Docker Hub</p>
+        <h3>Custom Nginx Website</h3>
+    </div>
+</body>
+</html>
