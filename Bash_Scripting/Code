@@ -1,0 +1,43 @@
+Text Replace Code:
+cd "$(dirname "$0")" || exit 1
+
+INPUT_FILE="input.txt"
+OUTPUT_FILE="output.txt"
+
+if [ ! -f "$INPUT_FILE" ]; then
+    echo "Error: Input file does not exist."
+    exit 1
+fi
+
+echo "Original file content:"
+cat -n "$INPUT_FILE"
+
+echo
+echo "Performing conditional text replacement..."
+
+if sed '5,$ { /\bwelcome\b/ s/\bgive\b/learning/g; }' \
+    "$INPUT_FILE" > "$OUTPUT_FILE"; then
+
+    echo
+    echo "Modified file content:"
+    cat -n "$OUTPUT_FILE"
+
+    echo
+    echo "Success: Text replacement completed."
+    echo "Output saved in $OUTPUT_FILE"
+else
+    echo "Failure: Text replacement failed."
+    exit 1
+fi
+
+#Output:
+welcome to Our Career Center, we give knowledge.
+We give importance to education.
+welcome students, we give support.
+We give opportunities to everyone.
+welcome to DevOps, we learning training.
+We give practical assignments.
+welcome learners, we learning skills.
+welcome everyone, we learning and learning support.
+We give career guidance.
+welcome to Linux, we learning experience.
