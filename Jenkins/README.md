@@ -1,4 +1,5 @@
 Jenkins Projects and User Management on AWS EC2
+
 1.Task overview
 This assignment demonstrates Jenkins installation on Amazon EC2, configuration of build execution, creation of Freestyle and Declarative Pipeline projects, and management of Jenkins user accounts. Both projects completed successfully, and the developer account login was confirmed.
 
