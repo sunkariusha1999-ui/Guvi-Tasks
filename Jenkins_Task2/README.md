@@ -105,5 +105,4 @@ Jenkins email notification	Always trigger executed
 
 
 
-Course: GUVI DevOps
-Assignment: Jenkins Task 2
+
