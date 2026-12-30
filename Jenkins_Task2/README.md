@@ -93,6 +93,7 @@ The console output verifies that the Jenkins build completed successfully and th
 
 
 Results
+
 EC2-hosted Jenkins	Running and verified
 Shell script	Created, committed and pushed to GitHub
 Jenkins Git integration	Verified repository checkout
